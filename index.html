@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Vatika | Royal Stays & Grand Banquets in Rampur</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --royal: #0b1320;
+      --royal-light: #152238;
+      --gold: #c9a24d;
+      --gold-light: #e5c675;
+      --cream: #faf8f4;
+      --white: #ffffff;
+      --text: #2c2c2c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text); background: var(--white); line-height: 1.6; }
+    h1, h2, h3, .brand { font-family: 'Cinzel', serif; }
+
+    .top-bar {
+      background: linear-gradient(90deg, #b88d35, #e5c675, #b88d35);
+      color: var(--royal);
+      text-align: center;
+      padding: 8px 15px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    header {
+      background: rgba(11, 19, 32, 0.96);
+      color: var(--white);
+      padding: 16px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(201, 162, 77, 0.3);
+    }
+    .brand { font-size: 22px; font-weight: 700; color: var(--gold); letter-spacing: 2px; }
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav-btn {
+      background: var(--gold);
+      color: var(--royal) !important;
+      padding: 9px 20px;
+      border-radius: 4px;
+      font-weight: 700 !important;
+    }
+
+    .hero {
+      background: linear-gradient(rgba(11, 19, 32, 0.7), rgba(11, 19, 32, 0.85)),
+                  url('https://unsplash.com') center/cover no-repeat;
+      color: var(--white);
+      text-align: center;
+      padding: 110px 20px;
+    }
+    .hero-sub { color: var(--gold-light); letter-spacing: 3px; font-size: 13px; text-transform: uppercase; margin-bottom: 12px; }
+    .hero h1 { font-size: 44px; margin-bottom: 16px; color: var(--white); line-height: 1.2; }
+    .hero p { font-size: 17px; max-width: 680px; margin: 0 auto 30px; color: #e2e8f0; }
+    .hero-btns { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--royal);
+      padding: 14px 30px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .btn-outline {
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 14px 30px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    section { padding: 70px 6%; }
+    .section-tag { text-align: center; color: var(--gold); font-size: 12px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
+    .section-title { text-align: center; font-size: 34px; color: var(--royal); margin-bottom: 12px; }
+    .section-sub { text-align: center; color: #64748b; max-width: 600px; margin: 0 auto 45px; font-size: 15px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+    .card {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.07);
+      background: var(--white);
+      border: 1px solid #eee;
+    }
+    .card img { width: 100%; height: 230px; object-fit: cover; }
+    .card-body { padding: 24px; }
+    .card-body h3 { color: var(--royal); font-size: 21px; margin-bottom: 8px; }
+    .price-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .price-tag { color: #9a7424; font-weight: 700; font-size: 19px; }
+    .strike { text-decoration: line-through; color: #94a3b8; font-size: 14px; }
+    .save-pill { background: #dcfce7; color: #166534; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
+    .card-body p { font-size: 14px; color: #475569; margin-bottom: 16px; }
+    .card-link { color: var(--royal); font-weight: 700; font-size: 14px; text-decoration: none; border-bottom: 2px solid var(--gold); padding-bottom: 2px; }
+
+    .amenities { background: var(--royal); color: var(--white); }
+    .amenities .section-title { color: var(--gold); }
+    .amenities .section-sub { color: #cbd5e1; }
+    .amen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+      text-align: center;
+    }
+    .amen-box {
+      background: var(--royal-light);
+      padding: 25px 18px;
+      border-radius: 8px;
+      border: 1px solid rgba(201, 162, 77, 0.25);
+    }
+    .amen-box h4 { color: var(--gold-light); margin-bottom: 6px; font-size: 16px; }
+    .amen-box p { font-size: 13px; color: #cbd5e1; }
+
+    .booking-section { background: var(--cream); }
+    .booking-card {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--white);
+      padding: 35px;
+      border-radius: 10px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+      border-top: 4px solid var(--gold);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--royal); }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .price-box {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .whatsapp-btn {
+      width: 100%;
+      background: #16a34a;
+      color: var(--white);
+      border: none;
+      padding: 16px;
+      font-size: 17px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .whatsapp-btn:hover { background: #15803d; }
+
+    .float-wa {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #25d366;
+      color: white;
+      padding: 13px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      z-index: 999;
+    }
+
+    footer {
+      background: var(--royal);
+      color: var(--white);
+      text-align: center;
+      padding: 45px 20px;
+      border-top: 2px solid var(--gold);
+    }
+    footer h3 { color: var(--gold); letter-spacing: 2px; margin-bottom: 10px; }
+    footer p { font-size: 14px; color: #cbd5e1; margin-top: 6px; }
+
+    @media (max-width: 700px) {
+      .hero h1 { font-size: 30px; }
+      .nav-links a:not(.nav-btn) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    ✨ EXCLUSIVE DIRECT OFFER: Book on WhatsApp &amp; Save 10% vs. Agoda &amp; MakeMyTrip!
+  </div>
+
+  <header>
+    <div class="brand">HOTEL VATIKA</div>
+    <div class="nav-links">
+      <a href="#rooms">Rooms &amp; Suites</a>
+      <a href="#amenities">Facilities</a>
+      <a href="#book" class="nav-btn">Book Direct</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-sub">Welcome to Patwai • Rampur</div>
+    <h1>Royal Comfort &amp; Grand Celebrations</h1>
+    <p>Experience luxury AC rooms, fine dining, and Rampur’s finest banquet halls on Patwai–Shahabad Road—with best-rate direct booking.</p>
+    <div class="hero-btns">
+      <a href="#book" class="btn-gold">Check Direct Room Rates</a>
+      <a href="#rooms" class="btn-outline">Explore Rooms &amp; Banquets</a>
+    </div>
+  </div>
+
+  <section id="rooms">
+    <div class="section-tag">Accommodations &amp; Events</div>
+    <h2 class="section-title">Luxury Rooms &amp; Banquet Halls</h2>
+    <p class="section-sub">Enjoy lower prices than online booking apps with instant confirmation and zero hidden fees.</p>
+
+    <div class="grid">
+      <div class="card">
+        <img src="https://unsplash.com" alt="Deluxe Room">
+        <div class="card-body">
+          <h3>Deluxe Royal Room</h3>
+          <div class="price-row">
+            <span class="strike">₹2,100</span>
+            <span class="price-tag">₹1,799 / Night</span>
+            <span class="save-pill">SAVE ₹301</span>
+          </div>
+          <p>Plush king bed, split AC, 43-inch Smart TV, free high-speed Wi-Fi, and 24-hour room service.</p>
+          <a href="#book" class="card-link">Book This Room →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://unsplash.com" alt="Executive Suite">
+        <div class="card-body">
+          <h3>Maharaja Family Suite</h3>
+          <div class="price-row">
+            <span class="strike">₹2,900</span>
+            <span class="price-tag">₹2,499 / Night</span>
+            <span class="save-pill">SAVE ₹401</span>
+          </div>
+          <p>Extra-spacious suite with private lounge seating, complimentary morning tea/breakfast, and highway view.</p>
+          <a href="#book" class="card-link">Book This Suite →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://unsplash.com" alt="Grand Banquet">
+        <div class="card-body">
+          <h3>Grand Shaadi &amp; Banquet Hall</h3>
+          <div class="price-row">
+            <span class="price-tag">Packages from ₹51,000</span>
+          </div>
+<p>Air-conditioned banquet hall &amp; lush lawn for weddings, engagements, and parties up to 500 guests.</p>
+          <a href="#book" class="card-link">Inquire for Event Date →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="amenities" class="amenities">
+    <div class="section-tag">Hospitality</div>
+    <h2 class="section-title">Signature Guest Facilities</h2>
+    <p class="section-sub">Everything designed for a peaceful family stay or grand celebration in Rampur.</p>
+    <div class="amen-grid">
+      <div class="amen-box">
+        <h4>🚗 Secure Free Parking</h4>
+        <p>Spacious gated parking for cars and wedding guest buses.</p>
+      </div>
+      <div class="amen-box">
+        <h4>🍽️ Multi-Cuisine Dining</h4>
+        <p>Fresh North Indian, Mughlai, and vegetarian family restaurant.</p>
+      </div>
+      <div class="amen-box">
+        <h4>⚡ 24/7 Power &amp; Wi-Fi</h4>
+        <p>Uninterrupted DG backup and high-speed fiber internet.</p>
+      </div>
+      <div class="amen-box">
+        <h4>💍 Custom Event Decor</h4>
+        <p>Complete stage, catering, and lighting packages on demand.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="booking-section">
+    <div class="section-tag">Zero Commission Booking</div>
+    <h2 class="section-title">Instant WhatsApp Reservation</h2>
+    <p class="section-sub">Select your room and dates below. Your booking request goes straight to our reception desk.</p>
+
+    <div class="booking-card">
+      <div class="form-grid">
+        <div>
+          <label>Your Full Name</label>
+          <input type="text" id="guestName" placeholder="e.g., Rahul Sharma" />
+        </div>
+        <div>
+          <label>Select Room or Event</label>
+          <select id="roomType" onchange="calculateTotal()">
+            <option value="1799">Deluxe Royal Room (₹1,799/night)</option>
+            <option value="2499">Maharaja Family Suite (₹2,499/night)</option>
+            <option value="51000">Wedding / Banquet Package (₹51,000+)</option>
+          </select>
+        </div>
+        <div>
+          <label>Check-In / Event Date</label>
+          <input type="date" id="checkIn" />
+        </div>
+        <div>
+          <label>Number of Nights / Days</label>
+          <input type="number" id="nights" value="1" min="1" max="30" onchange="calculateTotal()" />
+        </div>
+      </div>
+
+      <div class="price-box">
+        <div>
+          <strong>Direct Price Total:</strong>
+          <span id="totalDisplay" style="font-size: 22px; color: #15803d; font-weight: 700; margin-left: 6px;">₹1,799</span>
+        </div>
+        <div style="color: #166534; font-size: 13px; font-weight: 600;">
+          ✅ Lowest Rate Guaranteed — Pay at Hotel
+        </div>
+      </div>
+
+      <button class="whatsapp-btn" onclick="sendToWhatsApp()">
+        📲 Confirm Booking Instantly on WhatsApp
+      </button>
+    </div>
+  </section>
+
+  <footer>
+    <h3>HOTEL VATIKA</h3>
+    <p>Patwai – Shahabad Road, Begamganj, Rampur, Uttar Pradesh 244901</p>
+    <p>Direct Reception Desk: +91 98370 50756</p>
+  </footer>
+
+  <a href="#book" class="float-wa">💬 Book Direct (Save 10%)</a>
+
+  <script>
+    const HOTEL_WHATSAPP = "919837050756";
+
+    function calculateTotal() {
+      const rate = parseInt(document.getElementById("roomType").value);
+      const nights = parseInt(document.getElementById("nights").value) || 1;
+      const total = rate * nights;
+      document.getElementById("totalDisplay").innerText = "₹" + total.toLocaleString("en-IN");
+    }
+
+    function sendToWhatsApp() {
+      const name = document.getElementById("guestName").value || "Guest";
+      const roomSelect = document.getElementById("roomType");
+      const roomName = roomSelect.options[roomSelect.selectedIndex].text;
+      const date = document.getElementById("checkIn").value || "Flexible Date";
+      const nights = document.getElementById("nights").value || "1";
+      const total = document.getElementById("totalDisplay").innerText;
+
+      const message =
+        "Namaste Hotel Vatika! I want a Direct Website Booking:%0A%0A" +
+        "👤 Name: " + name + "%0A" +
+        "🏨 Selection: " + roomName + "%0A" +
+        "📅 Date: " + date + "%0A" +
+        "🌙 Nights/Days: " + nights + "%0A" +
+        "💰 Direct Price: " + total + "%0A%0A" +
+        "Please confirm availability.";
+
+      window.open("https://wa.me/" + HOTEL_WHATSAPP + "?text=" + message, "_blank");
+    }
+  </script>
+</body>
+</html>
