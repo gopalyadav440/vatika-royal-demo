@@ -3,100 +3,35 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hotel Vatika | Royal Stays &amp; Grand Banquets in Rampur</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <title>Hotel Vatika | Royal Stays & Grand Banquets in Rampur</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --royal: #09111e;
-      --royal-light: #132036;
+      --royal: #0b1320;
+      --royal-light: #152238;
       --gold: #c9a24d;
-      --gold-light: #e8cb7d;
-      --cream: #faf7f0;
+      --gold-light: #e5c675;
+      --cream: #faf8f4;
       --white: #ffffff;
-      --text: #262626;
-      --muted: #64748b;
+      --text: #2c2c2c;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
-    body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text); background: var(--white); line-height: 1.6; overflow-x: hidden; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text); background: var(--white); line-height: 1.6; }
     h1, h2, h3, .brand { font-family: 'Cinzel', serif; }
 
-    /* 1. Royal Welcome Splash & Audio Screen */
-    #welcome-splash {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at center, #16253d 0%, #070d17 100%);
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 25px;
-      color: var(--white);
-      transition: opacity 0.6s ease, visibility 0.6s ease;
-    }
-    #welcome-splash.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
-    .crest {
-      width: 80px;
-      height: 80px;
-      border: 2px solid var(--gold);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      color: var(--gold);
-      margin-bottom: 18px;
-      box-shadow: 0 0 35px rgba(201, 162, 77, 0.4);
-    }
-    #welcome-splash h2 { font-size: 32px; color: var(--gold-light); letter-spacing: 3px; margin-bottom: 8px; }
-    #welcome-splash p { color: #cbd5e1; max-width: 460px; font-size: 15px; margin-bottom: 28px; }
-    .enter-btn {
-      background: linear-gradient(135deg, #c9a24d, #e8cb7d);
-      color: var(--royal);
-      border: none;
-      padding: 15px 34px;
-      font-size: 15px;
-      font-weight: 700;
-      border-radius: 50px;
-      cursor: pointer;
-      letter-spacing: 1px;
-      box-shadow: 0 10px 25px rgba(201, 162, 77, 0.35);
-    }
-    .skip-link { margin-top: 16px; color: #94a3b8; font-size: 13px; text-decoration: underline; cursor: pointer; background: none; border: none; }
-
-    /* Top Offer & Audio Replay Bar */
     .top-bar {
-      background: linear-gradient(90deg, #b68a32, #e8cb7d, #b68a32);
+      background: linear-gradient(90deg, #b88d35, #e5c675, #b88d35);
       color: var(--royal);
       text-align: center;
       padding: 8px 15px;
-      font-weight: 700;
+      font-weight: 600;
       font-size: 13px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .audio-pill {
-      background: var(--royal);
-      color: var(--gold-light);
-      border: none;
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
     }
 
-    /* Sticky Luxury Header */
     header {
-      background: rgba(9, 17, 30, 0.96);
+      background: rgba(11, 19, 32, 0.96);
       color: var(--white);
-      padding: 15px 6%;
+      padding: 16px 6%;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -105,11 +40,9 @@
       z-index: 100;
       border-bottom: 1px solid rgba(201, 162, 77, 0.3);
     }
-    .brand { font-size: 22px; font-weight: 700; color: var(--gold); letter-spacing: 2.5px; }
-    .brand span { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 10px; letter-spacing: 3px; color: #cbd5e1; font-weight: 500; }
+    .brand { font-size: 22px; font-weight: 700; color: var(--gold); letter-spacing: 2px; }
     .nav-links { display: flex; gap: 22px; align-items: center; }
     .nav-links a { color: #e2e8f0; text-decoration: none; font-size: 14px; font-weight: 500; }
-    .nav-links a:hover { color: var(--gold-light); }
     .nav-btn {
       background: var(--gold);
       color: var(--royal) !important;
@@ -118,28 +51,16 @@
       font-weight: 700 !important;
     }
 
-    /* Hero Section */
     .hero {
-      background: linear-gradient(rgba(9, 17, 30, 0.65), rgba(9, 17, 30, 0.88)),
-                  url('hero.jpg.jpeg') center/cover no-repeat;
+      background: linear-gradient(rgba(11, 19, 32, 0.7), rgba(11, 19, 32, 0.85)),
+                  url('https://unsplash.com') center/cover no-repeat;
       color: var(--white);
       text-align: center;
-      padding: 120px 20px 100px;
+      padding: 110px 20px;
     }
-    .hero-badge {
-      display: inline-block;
-      border: 1px solid rgba(232, 203, 125, 0.5);
-      background: rgba(9, 17, 30, 0.65);
-      color: var(--gold-light);
-      padding: 6px 18px;
-      border-radius: 30px;
-      letter-spacing: 2.5px;
-      font-size: 12px;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-    .hero h1 { font-size: 46px; margin-bottom: 16px; color: var(--white); line-height: 1.2; }
-    .hero p { font-size: 17px; max-width: 680px; margin: 0 auto 32px; color: #e2e8f0; }
+    .hero-sub { color: var(--gold-light); letter-spacing: 3px; font-size: 13px; text-transform: uppercase; margin-bottom: 12px; }
+    .hero h1 { font-size: 44px; margin-bottom: 16px; color: var(--white); line-height: 1.2; }
+    .hero p { font-size: 17px; max-width: 680px; margin: 0 auto 30px; color: #e2e8f0; }
     .hero-btns { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
     .btn-gold {
       background: var(--gold);
@@ -158,119 +79,197 @@
       text-decoration: none;
       font-weight: 600;
       font-size: 15px;
-      background: rgba(9, 17, 30, 0.5);
     }
 
-    /* Trust Strip */
-    .trust-strip {
-      background: var(--royal-light);
-      color: var(--white);
-      padding: 24px 6%;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 20px;
-      text-align: center;
-      border-bottom: 2px solid var(--gold);
-    }
-    .trust-item h3 { color: var(--gold-light); font-size: 24px; margin-bottom: 2px; }
-    .trust-item p { font-size: 12px; color: #cbd5e1; text-transform: uppercase; letter-spacing: 1px; }
-
-    /* Sections */
-    section { padding: 75px 6%; }
-    .section-tag { text-align: center; color: #9e7825; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
+    section { padding: 70px 6%; }
+    .section-tag { text-align: center; color: var(--gold); font-size: 12px; letter-spacing: 3px; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
     .section-title { text-align: center; font-size: 34px; color: var(--royal); margin-bottom: 12px; }
-    .section-sub { text-align: center; color: var(--muted); max-width: 620px; margin: 0 auto 45px; font-size: 15px; }
+    .section-sub { text-align: center; color: #64748b; max-width: 600px; margin: 0 auto 45px; font-size: 15px; }
 
-    /* Cards */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 28px;
     }
     .card {
-      border-radius: 10px;
+      border-radius: 8px;
       overflow: hidden;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.07);
       background: var(--white);
-      border: 1px solid #ece7dc;
+      border: 1px solid #eee;
     }
-    .card-img-wrap { position: relative; overflow: hidden; }
-    .card img { width: 100%; height: 240px; object-fit: cover; display: block; }
-    .card-tag {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      background: var(--royal);
-      color: var(--gold-light);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 5px 12px;
-      border-radius: 4px;
-      letter-spacing: 1px;
-    }
+    .card img { width: 100%; height: 230px; object-fit: cover; }
     .card-body { padding: 24px; }
     .card-body h3 { color: var(--royal); font-size: 21px; margin-bottom: 8px; }
     .price-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
     .price-tag { color: #9a7424; font-weight: 700; font-size: 19px; }
     .strike { text-decoration: line-through; color: #94a3b8; font-size: 14px; }
     .save-pill { background: #dcfce7; color: #166534; font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 4px; }
-    .card-body p { font-size: 14px; color: #475569; margin-bottom: 18px; }
-    .card-actions { display: flex; justify-content: space-between; align-items: center; }
-    .card-link { color: var(--royal); font-weight: 700; font-size: 14px; text-decoration: none; border-bottom: 2px solid var(--gold); padding-bottom: 2px; cursor: pointer; background: none; border-top: none; border-left: none; border-right: none; }
+    .card-body p { font-size: 14px; color: #475569; margin-bottom: 16px; }
+    .card-link { color: var(--royal); font-weight: 700; font-size: 14px; text-decoration: none; border-bottom: 2px solid var(--gold); padding-bottom: 2px; }
 
-    /* Interactive Gallery */
-    .gallery-section { background: var(--cream); }
-    .filter-btns { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
-    .filter-btn {
-      padding: 8px 20px;
-      border: 1px solid var(--gold);
-      background: var(--white);
-      color: var(--royal);
-      border-radius: 30px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-    }
-    .filter-btn.active { background: var(--royal); color: var(--gold-light); }
-    .gallery-grid {
+    .amenities { background: var(--royal); color: var(--white); }
+    .amenities .section-title { color: var(--gold); }
+    .amenities .section-sub { color: #cbd5e1; }
+    .amen-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+      text-align: center;
     }
-    .gallery-item {
-      position: relative;
+    .amen-box {
+      background: var(--royal-light);
+      padding: 25px 18px;
       border-radius: 8px;
-      overflow: hidden;
-      cursor: pointer;
-      height: 210px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      border: 1px solid rgba(201, 162, 77, 0.25);
     }
-    .gallery-item img { width: 100%; height: 100%; object-fit: cover; }
-    .gallery-caption {
-      position: absolute;
-      bottom: 0;
-      inset-inline: 0;
-      background: linear-gradient(transparent, rgba(9,17,30,0.9));
-      color: var(--white);
-      padding: 14px;
-      font-size: 13px;
-      font-weight: 600;
-    }
+    .amen-box h4 { color: var(--gold-light); margin-bottom: 6px; font-size: 16px; }
+    .amen-box p { font-size: 13px; color: #cbd5e1; }
 
-    /* Fullscreen Lightbox */
-    #lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.92);
-      z-index: 10000;
-      display: none;
+    .booking-section { background: var(--cream); }
+    .booking-card {
+      max-width: 880px;
+      margin: 0 auto;
+      background: var(--white);
+      padding: 35px;
+      border-radius: 10px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+      border-top: 4px solid var(--gold);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: var(--royal); }
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    .price-box {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      padding: 16px 20px;
+      border-radius: 8px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      padding: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
     }
-    #lightbox img { max-width: 92%; max-height: 80vh; border: 2px solid var(--gold); border-radius: 6px; }
-    #lightbox p { color: var(--gold-light); margin-top: 12px; font-weight: 600; }
-    #lightbox button { position: absolute; top: 20px; right: 25px; background: var(--gold); color: var(--royal); border: none; padding: 8px 16px; font-weight: 700; border-radius: 4px; cursor: pointer; }
+    .whatsapp-btn {
+      width: 100%;
+      background: #16a34a;
+      color: var(--white);
+      border: none;
+      padding: 16px;
+      font-size: 17px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .whatsapp-btn:hover { background: #15803d; }
 
-    /* Amenities */
+    .float-wa {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #25d366;
+      color: white;
+      padding: 13px 20px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      z-index: 999;
+    }
+
+    footer {
+      background: var(--royal);
+      color: var(--white);
+      text-align: center;
+      padding: 45px 20px;
+      border-top: 2px solid var(--gold);
+    }
+    footer h3 { color: var(--gold); letter-spacing: 2px; margin-bottom: 10px; }
+    footer p { font-size: 14px; color: #cbd5e1; margin-top: 6px; }
+
+    @media (max-width: 700px) {
+      .hero h1 { font-size: 30px; }
+      .nav-links a:not(.nav-btn) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    ✨ EXCLUSIVE DIRECT OFFER: Book on WhatsApp &amp; Save 10% vs. Agoda &amp; MakeMyTrip!
+  </div>
+
+  <header>
+    <div class="brand">HOTEL VATIKA</div>
+    <div class="nav-links">
+      <a href="#rooms">Rooms &amp; Suites</a>
+      <a href="#amenities">Facilities</a>
+      <a href="#book" class="nav-btn">Book Direct</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-sub">Welcome to Patwai • Rampur</div>
+    <h1>Royal Comfort &amp; Grand Celebrations</h1>
+    <p>Experience luxury AC rooms, fine dining, and Rampur’s finest banquet halls on Patwai–Shahabad Road—with best-rate direct booking.</p>
+    <div class="hero-btns">
+      <a href="#book" class="btn-gold">Check Direct Room Rates</a>
+      <a href="#rooms" class="btn-outline">Explore Rooms &amp; Banquets</a>
+    </div>
+  </div>
+
+  <section id="rooms">
+    <div class="section-tag">Accommodations &amp; Events</div>
+    <h2 class="section-title">Luxury Rooms &amp; Banquet Halls</h2>
+    <p class="section-sub">Enjoy lower prices than online booking apps with instant confirmation and zero hidden fees.</p>
+
+    <div class="grid">
+      <div class="card">
+        <img src="https://unsplash.com" alt="Deluxe Room">
+        <div class="card-body">
+          <h3>Deluxe Royal Room</h3>
+          <div class="price-row">
+            <span class="strike">₹2,100</span>
+            <span class="price-tag">₹1,799 / Night</span>
+            <span class="save-pill">SAVE ₹301</span>
+          </div>
+          <p>Plush king bed, split AC, 43-inch Smart TV, free high-speed Wi-Fi, and 24-hour room service.</p>
+          <a href="#book" class="card-link">Book This Room →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://unsplash.com" alt="Executive Suite">
+        <div class="card-body">
+          <h3>Maharaja Family Suite</h3>
+          <div class="price-row">
+            <span class="strike">₹2,900</span>
+            <span class="price-tag">₹2,499 / Night</span>
+            <span class="save-pill">SAVE ₹401</span>
+          </div>
+          <p>Extra-spacious suite with private lounge seating, complimentary morning tea/breakfast, and highway view.</p>
+          <a href="#book" class="card-link">Book This Suite →</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://unsplash.com" alt="Grand Banquet">
+        <div class="card-body">
+          <h3>Grand Shaadi &amp; Banquet Hall</h3>
+          <div class="price-row">
+            <span class="price-tag">Packages from ₹51,000</span>
+          </div>
