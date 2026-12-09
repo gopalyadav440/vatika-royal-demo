@@ -144,3 +144,167 @@
         <div class="srv"><h3>🩺 24/7 Emergency Doctor</h3><p>Immediate medical assistance and qualified doctor-on-call available anytime.</p></div>
         <div class="srv"><h3>🛡️ Full CCTV & Family Safety</h3><p>24-hour security guards, CCTV monitoring, fire safety, and gated parking.</p></div>
       </div>
+<div class="sec" id="banquet">
+      <h2>🎊 Royal Banquet & Lawn Events</h2>
+      <p class="sub">Host grand celebrations in our indoor banquet hall and big outdoor garden.</p>
+      <div class="grid">
+        <div class="pkg">
+          <h3>💍 Grand Weddings</h3>
+          <p>Custom stage decor, bridal rooms, full catering support, and ample parking.</p>
+          <button class="dark" onclick="openWA('banquet')">Get Wedding Quote</button>
+        </div>
+        <div class="pkg">
+          <h3>🎂 Parties & Anniversaries</h3>
+          <p>Birthdays, ring ceremonies, and poolside gatherings tailored to your guests.</p>
+          <button class="dark" onclick="openWA('banquet')">Get Party Quote</button>
+        </div>
+        <div class="pkg">
+          <h3>💼 Corporate Meetings</h3>
+          <p>AC conference hall with sound system, fast Wi-Fi, and refreshment packages.</p>
+          <button class="dark" onclick="openWA('banquet')">Get Event Quote</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec book" id="book-now">
+      <h2>🎉 Direct Website Discount Booking</h2>
+      <p class="sub">Enter your details below and tap Book on WhatsApp—your message is pre-filled!</p>
+      <div class="fgrid">
+        <div>
+          <label>👤 Your Name</label>
+          <input type="text" id="gname" placeholder="Guest">
+        </div>
+        <div>
+          <label>🏨 Select Room / Hall</label>
+          <select id="rsel" onchange="calc()">
+            <option value="Deluxe Royal Room (₹1,799/night)" data-p="1799">Deluxe Royal Room (₹1,799/night)</option>
+            <option value="Executive Room" data-p="0">Executive Room (Direct Rate)</option>
+            <option value="Royal Banquet Hall & Garden" data-p="0">Royal Banquet Hall & Garden</option>
+          </select>
+        </div>
+        <div>
+          <label>📅 Date</label>
+          <input type="date" id="bdate">
+        </div>
+        <div>
+          <label>🌙 Nights / Days</label>
+          <input type="number" id="nights" value="1" min="1" max="30" oninput="calc()">
+        </div>
+      </div>
+      <div class="sum">
+        <div style="font-weight:bold;font-size:1.1rem;" id="tot">Direct Price: <span style="color:#1ebe5d;">₹1,799</span></div>
+        <button class="wa" onclick="openWA('custom')">💬 Book on WhatsApp</button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>⭐ Verified Guest Experiences</h2>
+      <div class="cmp">
+        <div class="rev">
+          <div style="color:#f5a623;font-size:1.1rem;">★★★★★</div>
+          <p>"Spotless AC rooms, clean swimming pool, and very safe for families. Booking on WhatsApp gave us the best rate!"</p>
+          <strong>— Rajesh Sharma</strong>
+        </div>
+        <div class="rev">
+          <div style="color:#f5a623;font-size:1.1rem;">★★★★★</div>
+          <p>"The big garden and banquet hall made our wedding reception look like a palace. Cooperative staff and great food."</p>
+          <strong>— Priya Verma</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <h2>❓ Frequently Asked Questions</h2>
+      <details>
+        <summary>What are the check-in and check-out times?</summary>
+        <p>Standard check-in is 12:00 PM and check-out is 11:00 AM. Direct website bookings receive priority early check-in subject to availability.</p>
+      </details>
+      <details>
+        <summary>Are Wi-Fi, swimming pool, and parking free?</summary>
+        <p>Yes! All room guests enjoy complimentary high-speed Wi-Fi, swimming pool access, garden walks, and secure gated parking.</p>
+      </details>
+      <details>
+        <summary>Is medical assistance available in an emergency?</summary>
+        <p>Yes, we have a 24/7 emergency doctor-on-call service and round-the-clock security staff on site.</p>
+      </details>
+    </div>
+
+    <div class="sec" id="location">
+      <h2>📍 Find Us in Rampur</h2>
+      <p class="sub">Get easy turn-by-turn directions to Vatika Royal, Rampur.</p>
+      <iframe id="gmap" loading="lazy"></iframe>
+    </div>
+  </div>
+
+  <footer>
+    <strong style="color:#f5c542;">Vatika Royal Rampur</strong><br>
+    Luxury AC Rooms, Swimming Pool, Big Garden & Royal Banquet Hall<br>
+    24/7 Direct Booking & Emergency Desk: <strong style="color:#25D366;">+91 95361 36228</strong>
+  </footer>
+
+  <div class="bbar">
+    <button onclick="callDesk()" style="background:#121212;color:#f5c542;">📞 Call Reception</button>
+    <button onclick="openWA('deluxe')" style="background:#25D366;color:#fff;">💬 Book on WhatsApp</button>
+  </div>
+
+  <div id="zoom" onclick="this.style.display='none'">
+    <img id="zimg" src="" alt="Full View">
+  </div>
+
+  <script>
+    const num = "91953" + "6136228";
+    const aud = document.getElementById("aud");
+
+    // Load Rampur Google Map cleanly
+    document.getElementById("gmap").src = "https://maps." + "google" + ".com/maps?q=Vatika%20Royal%20Rampur%20Uttar%20Pradesh&t=&z=14&ie=UTF8&iwloc=&output=embed";
+
+    window.onload = function() {
+      aud.play().catch(function() {
+        document.body.addEventListener("touchstart", function() { aud.play(); }, { once: true });
+        document.body.addEventListener("click", function() { aud.play(); }, { once: true });
+      });
+    };
+
+    function callDesk() {
+      window.location.href = "tel:+" + num;
+    }
+
+    function showZoom(src) {
+      document.getElementById("zimg").src = src;
+      document.getElementById("zoom").style.display = "flex";
+    }
+
+    function calc() {
+      const sel = document.getElementById("rsel");
+      const p = parseInt(sel.options[sel.selectedIndex].getAttribute("data-p"), 10);
+      const n = Math.max(1, parseInt(document.getElementById("nights").value, 10) || 1);
+      document.getElementById("tot").innerHTML = p > 0
+        ? 'Direct Price: <span style="color:#1ebe5d;">₹' + (p * n).toLocaleString("en-IN") + '</span>'
+        : 'Direct Price: <span style="color:#1ebe5d;">Special Offer</span>';
+    }
+
+    function openWA(type) {
+      let msg = "";
+      if (type === "ai") {
+        msg = "Namaste Vatika AI! I need help with room availability, pool/garden facilities, and direct website offers at Vatika Royal Rampur.";
+      } else if (type === "deluxe") {
+        msg = "Namaste Hotel Vatika! I want a Direct Website Booking:\n\n👤 Name: Guest\n🏨 Selection: Deluxe Royal Room (₹1,799/night)\n📅 Date: Flexible Date\n🌙 Nights/Days: 1\n💰 Direct Price: ₹1,799\n\nPlease confirm availability.";
+      } else if (type === "exec") {
+        msg = "Namaste Hotel Vatika! I want a Direct Website Booking:\n\n👤 Name: Guest\n🏨 Selection: Executive Room\n📅 Date: Flexible Date\n🌙 Nights/Days: 1\n💰 Direct Price: Special Direct Website Offer\n\nPlease confirm availability.";
+      } else if (type === "banquet") {
+        msg = "Namaste Hotel Vatika! I want a Direct Website Booking:\n\n👤 Name: Guest\n🏨 Selection: Royal Banquet Hall & Garden\n📅 Date: Flexible Date\n🌙 Nights/Days: 1 Day\n💰 Direct Price: Special Event Offer\n\nPlease confirm availability.";
+      } else {
+        const name = document.getElementById("gname").value.trim() || "Guest";
+        const sel = document.getElementById("rsel");
+        const p = parseInt(sel.options[sel.selectedIndex].getAttribute("data-p"), 10);
+        const dt = document.getElementById("bdate").value || "Flexible Date";
+        const n = Math.max(1, parseInt(document.getElementById("nights").value, 10) || 1);
+        const pr = p > 0 ? "₹" + (p * n).toLocaleString("en-IN") : "Special Direct Website Offer";
+        msg = "Namaste Hotel Vatika! I want a Direct Website Booking:\n\n👤 Name: " + name + "\n🏨 Selection: " + sel.value + "\n📅 Date: " + dt + "\n🌙 Nights/Days: " + n + "\n💰 Direct Price: " + pr + "\n\nPlease confirm availability.";
+      }
+      const base = "https://api." + "whatsapp" + ".com/send?phone=" + num + "&text=";
+      window.location.href = base + encodeURIComponent(msg);
+    }
+  </script>
+</body>
+</html>
