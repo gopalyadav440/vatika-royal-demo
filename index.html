@@ -284,3 +284,126 @@
               <h3 class="card-title">Executive Room</h3>
               <div class="card-price">Special Direct Website Rate</div>
               <p class="card-desc">Extra spacious room ideal for families and business travelers seeking premium comfort.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vatika Royal Rampur | Official Website — Luxury Banquet & Stays</title>
+  <style>
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f4f5f7; color: #222; padding-bottom: 65px; }
+    .top-bar { background: #141414; color: #fff; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 3px 10px rgba(0,0,0,0.3); }
+    .brand { font-size: 1.35rem; font-weight: bold; color: #f5c542; text-decoration: none; }
+    .wa-btn { background: #25D366; color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 25px; font-weight: bold; font-size: 0.9rem; display: inline-block; border: none; cursor: pointer; }
+    .hero { background: linear-gradient(rgba(0,0,0,0.62), rgba(0,0,0,0.62)), url('hero.jpg.jpeg') center/cover no-repeat; color: #fff; text-align: center; padding: 95px 20px; }
+    .badge { background: rgba(245,197,66,0.2); border: 1px solid #f5c542; color: #f5c542; padding: 5px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: bold; display: inline-block; margin-bottom: 12px; }
+    .hero h1 { font-size: 2.5rem; margin: 0 0 10px; }
+    .hero p { font-size: 1.1rem; margin: 0 0 24px; color: #eee; }
+    .gold-btn { background: #f5c542; color: #141414; text-decoration: none; padding: 14px 26px; border-radius: 30px; font-weight: bold; font-size: 1rem; display: inline-block; }
+    .container { max-width: 1050px; margin: 0 auto; padding: 0 15px; }
+    .section { background: #fff; margin: 26px auto; padding: 26px 18px; border-radius: 12px; box-shadow: 0 3px 12px rgba(0,0,0,0.06); }
+    h2 { text-align: center; margin: 0 0 8px; color: #141414; font-size: 1.65rem; }
+    .sub { text-align: center; color: #666; margin: 0 0 22px; font-size: 0.95rem; }
+    .audio-bar { background: #1a1a1a; color: #fff; padding: 18px; border-radius: 12px; margin: -25px auto 25px; text-align: center; box-shadow: 0 6px 18px rgba(0,0,0,0.2); }
+    .audio-bar p { margin: 0 0 10px; color: #f5c542; font-weight: bold; }
+    audio { width: 100%; max-width: 380px; height: 40px; }
+    .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .c-box { border: 1px solid #ddd; border-radius: 10px; padding: 18px; text-align: center; background: #fafafa; }
+    .c-box.direct { border: 2px solid #25D366; background: #f2fff6; }
+    .strike { text-decoration: line-through; color: #888; font-size: 1.2rem; }
+    .big-price { color: #1ebe5d; font-size: 1.8rem; font-weight: bold; margin: 6px 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+    .card { border: 1px solid #e5e5e5; border-radius: 10px; overflow: hidden; background: #fff; text-align: center; padding-bottom: 16px; }
+    .card img { width: 100%; height: 200px; object-fit: cover; display: block; cursor: zoom-in; }
+    .card h3 { margin: 14px 0 4px; font-size: 1.15rem; }
+    .price { color: #b8860b; font-weight: bold; margin-bottom: 12px; font-size: 0.95rem; }
+    .dark-btn { background: #141414; color: #f5c542; text-decoration: none; padding: 10px 18px; border-radius: 25px; font-weight: bold; font-size: 0.88rem; display: inline-block; }
+    .amenities { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; text-align: center; }
+    .amen-item { background: #f8f9fa; padding: 14px 10px; border-radius: 8px; border: 1px solid #eee; font-size: 0.9rem; font-weight: bold; }
+    .book-box { background: #fffdf5; border: 2px solid #d4a017; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .field label { display: block; font-weight: bold; font-size: 0.9rem; margin-bottom: 5px; }
+    .field input, .field select { width: 100%; padding: 11px; border: 1px solid #ccc; border-radius: 8px; font-size: 0.95rem; }
+    .summary { background: #fff; padding: 14px; border-radius: 8px; border: 1px dashed #d4a017; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .total { font-size: 1.15rem; font-weight: bold; }
+    .total span { color: #1ebe5d; font-size: 1.3rem; }
+    .review-card { background: #f9f9f9; padding: 16px; border-radius: 10px; border-left: 4px solid #f5c542; }
+    .stars { color: #f5a623; font-size: 1.1rem; margin-bottom: 6px; }
+    #lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 2000; justify-content: center; align-items: center; padding: 20px; }
+    #lightbox img { max-width: 95%; max-height: 85vh; border-radius: 8px; }
+    iframe { width: 100%; height: 340px; border: 0; border-radius: 10px; }
+    footer { background: #141414; color: #ccc; text-align: center; padding: 24px 15px; margin-top: 30px; font-size: 0.9rem; }
+    footer a { color: #25D366; text-decoration: none; font-weight: bold; }
+    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #141414; display: flex; z-index: 1500; border-top: 1px solid #333; }
+    .bottom-bar a { flex: 1; text-align: center; padding: 14px; text-decoration: none; font-weight: bold; font-size: 0.95rem; }
+    .call-link { background: #141414; color: #f5c542; }
+    .wa-link { background: #25D366; color: #fff; }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="#" class="brand">Vatika Royal</a>
+    <a href="https://wa.me." target="_blank" class="wa-btn">💬 Chat with Vatika AI</a>
+  </div>
+
+  <div class="hero">
+    <div class="badge">★★★★★ Official Website — Lowest Price Guaranteed</div>
+    <h1>Welcome to Vatika Royal</h1>
+    <p>Luxury Royal Banquet & Comfortable Stays in Rampur — Save ₹500 on Direct Booking</p>
+    <a href="https://wa.me." target="_blank" class="gold-btn">🎁 Book Deluxe Room (₹1,799) on WhatsApp</a>
+  </div>
+
+  <div class="container">
+
+    <div class="audio-bar">
+      <p>🔊 Welcome Message from Vatika Royal</p>
+      <audio id="welcomeAudio" controls autoplay loop>
+        <source src="welcome.mp3" type="audio/mpeg">
+      </audio>
+    </div>
+
+    <div class="section">
+      <h2>💰 Why Book Directly on Our Website?</h2>
+      <p class="sub">Skip middleman commissions and get VIP perks when booking on WhatsApp.</p>
+      <div class="compare-grid">
+        <div class="c-box">
+          <strong>Other Booking Apps</strong>
+          <div class="strike">₹2,299 / night</div>
+          <p style="color:#666; font-size:0.9rem;">+ Extra Platform & Service Fees</p>
+        </div>
+        <div class="c-box direct">
+          <strong>✅ Vatika Royal Official Website</strong>
+          <div class="big-price">₹1,799 / night</div>
+          <p style="color:#1b7e3c; font-size:0.9rem; font-weight:bold;">Save ₹500 + Free Wi-Fi & Priority Check-in</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" id="rooms">
+      <h2>Our Property, Rooms & Banquet</h2>
+      <p class="sub">Tap any photo to view full screen, or click below to book on WhatsApp.</p>
+      <div class="grid">
+        <div class="card">
+          <img src="hero.jpg.jpeg" alt="Vatika Royal Exterior" onclick="openZoom(this.src)">
+          <h3>Vatika Royal Exterior</h3>
+          <div class="price">Grand Entrance & Parking</div>
+          <a href="https://wa.me." target="_blank" class="dark-btn">📲 Enquire on WhatsApp</a>
+        </div>
+        <div class="card">
+          <img src="room.jpg" alt="Deluxe Royal Room" onclick="openZoom(this.src)">
+          <h3>Deluxe Royal Room</h3>
+          <div class="price">₹1,799 / night (Direct Offer)</div>
+          <a href="https://wa.me." target="_blank" class="dark-btn">📲 Instant Book (₹1,799)</a>
+        </div>
+        <div class="card">
+          <img src="room2.jpeg" alt="Executive Room" onclick="openZoom(this.src)">
+          <h3>Executive Room</h3>
+          <div class="price">Special Direct Website Rate</div>
+          <a href="https://wa.me." target="_blank" class="dark-btn">📲 Book Executive Room</a>
+        </div>
+        <div class="card">
+          <img src="banquet.jpg.jpeg" alt="Royal Banquet Hall" onclick="openZoom(this.src)">
+          <h3>Royal Banquet Hall</h3>
+          <div class="price">Weddings, Parties & Events</div>
